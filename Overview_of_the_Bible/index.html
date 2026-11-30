@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Overview of the Books of the Bible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+
+/* ===== Design tokens ===== */
+:root {
+  --parchment: #E9DFC7;
+  --parchment-deep: #DDD0B2;
+  --burgundy: #641F2D;
+  --gold: #B69A55;
+  --walnut: #49382C;
+  --charcoal: #292723;
+  --bg: var(--parchment);
+  --surface: #F1E9D5;
+  --text: var(--walnut);
+  --muted: #5d5a52;
+  --accent: var(--burgundy);
+  --rule: var(--gold);
+  --shadow: rgba(73, 56, 44, .18);
+  --grain: .06;
+  --font-display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --font-body: "EB Garamond", "Iowan Old Style", Georgia, serif;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1f1c19; --surface: #2a2622; --text: #E9DFC7; --muted: #b9b09b;
+    --accent: #d88a98; --shadow: rgba(0,0,0,.5); --grain: .03; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1f1c19; --surface: #2a2622; --text: #E9DFC7; --muted: #b9b09b;
+  --accent: #d88a98; --shadow: rgba(0,0,0,.5); --grain: .03; color-scheme: dark;
+}
+
+/* ===== Base ===== */
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0; min-height: 100vh; background-color: var(--bg); color: var(--text);
+  font: 1.2rem/1.65 var(--font-body);
+  /* Paper grain: tiny inline SVG noise, no external image */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .15 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  background-blend-mode: multiply;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.page { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+.small-caps { font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; }
+
+/* ===== Header ===== */
+.site-header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 1rem 2rem; padding-block: 1.5rem; border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+.site-header::after { /* thin second rule, like a manuscript frame */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -5px; border-bottom: 1px solid var(--rule); opacity: .5;
+}
+.wordmark { font: 600 1.7rem/1 var(--font-display); letter-spacing: .02em; color: var(--accent); text-decoration: none; }
+.wordmark span { display: block; margin-top: .35rem; font: 400 .72rem var(--font-body); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+.site-nav { display: flex; gap: 1.6rem; align-items: center; }
+.site-nav a { text-decoration: none; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; padding-block: .3rem; border-bottom: 1px solid transparent; }
+.site-nav a:hover { border-color: var(--rule); }
+.header-count { margin: 0; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.header-count strong { color: var(--accent); font-weight: 500; }
+
+/* ===== Introduction ===== */
+.intro { text-align: center; padding-block: clamp(3rem, 8vw, 6rem) 2rem; max-width: 46rem; margin-inline: auto; }
+.intro h1 {
+  margin: 0 0 1.2rem; font: 500 clamp(2.6rem, 7vw, 4.8rem)/1.05 var(--font-display); color: var(--accent); letter-spacing: -.005em;
+}
+.intro h1::first-letter { color: var(--gold); }
+.intro p { margin: 0 auto; color: var(--text); font-style: italic; max-width: 38rem; }
+.ornament { display: flex; align-items: center; gap: 1rem; margin: 2.2rem auto 0; max-width: 22rem; color: var(--gold); }
+.ornament::before, .ornament::after { content: ""; flex: 1; height: 1px; background: currentColor; }
+.ornament svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+
+/* ===== Carousel ===== */
+.collection { padding-block: 2rem 4rem; }
+.carousel { position: relative; }
+.viewport {
+  position: relative; background: var(--surface); border: 1px solid var(--rule);
+  box-shadow: 0 18px 40px -18px var(--shadow), inset 0 0 0 6px var(--surface), inset 0 0 0 7px color-mix(in srgb, var(--gold) 55%, transparent);
+  padding: clamp(1.8rem, 4vw, 3.4rem); overflow: hidden; touch-action: pan-y;
+}
+/* The slide itself is a two-column CSS Grid: information + plate */
+.project {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  grid-template-areas: "info plate"; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; min-height: 26rem;
+}
+.project-info { grid-area: info; }
+.project-plate { grid-area: plate; margin: 0; }
+.project-number { font: italic 500 1.1rem var(--font-display); color: var(--gold); margin: 0 0 .6rem; letter-spacing: .08em; }
+.project-title { margin: 0 0 .5rem; font: 600 clamp(2rem, 4.4vw, 3.1rem)/1.08 var(--font-display); color: var(--accent); }
+.project-category { margin: 0 0 1.2rem; font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.project-description { margin: 0 0 1.4rem; max-width: 34rem; }
+.tag-list { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.8rem; padding: 0; list-style: none; }
+.tag-list li { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; padding: .25rem .7rem; border: 1px solid var(--rule); color: var(--text); }
+.project-actions { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; align-items: center; }
+.button {
+  display: inline-block; padding: .75rem 1.6rem; background: var(--burgundy); color: #F3EBD6; text-decoration: none;
+  font-size: .82rem; letter-spacing: .2em; text-transform: uppercase; border: 1px solid var(--burgundy);
+  transition: background .25s, color .25s;
+}
+.button:hover { background: transparent; color: var(--accent); border-color: var(--accent); }
+.text-link { font-size: .82rem; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: .15rem; }
+.text-link:hover { color: var(--accent); }
+.plate {
+  aspect-ratio: 4 / 5; width: 100%; max-height: 30rem; display: block; margin-inline: auto;
+  border: 1px solid var(--rule); background: var(--parchment-deep); box-shadow: 0 10px 24px -12px var(--shadow);
+}
+:root[data-theme="dark"] .plate { background: #342e28; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plate { background: #342e28; } }
+.project-plate figcaption { margin-top: .7rem; text-align: center; font-style: italic; font-size: .95rem; color: var(--muted); }
+
+/* Controls */
+.controls { display: flex; align-items: center; justify-content: center; gap: 1.6rem; margin-top: 1.8rem; }
+.nav-button {
+  display: inline-flex; align-items: center; gap: .6rem; background: none; color: var(--text); cursor: pointer;
+  font: 400 .8rem var(--font-body); letter-spacing: .2em; text-transform: uppercase;
+  border: 1px solid var(--rule); padding: .65rem 1.2rem; transition: background .25s, color .25s;
+}
+.nav-button:hover { background: var(--burgundy); color: #F3EBD6; border-color: var(--burgundy); }
+.nav-button svg { width: 1rem; height: 1rem; stroke: currentColor; fill: none; stroke-width: 1.5; }
+.counter { font: 500 1.5rem var(--font-display); min-width: 5rem; text-align: center; color: var(--accent); }
+.counter span { color: var(--muted); font-size: 1.1rem; }
+.hint { text-align: center; margin: 1rem 0 0; font-size: .85rem; font-style: italic; color: var(--muted); }
+
+/* ===== Footer ===== */
+.site-footer { border-top: 1px solid var(--rule); padding-block: 2rem 2.5rem; text-align: center; font-size: .95rem; color: var(--muted); }
+.site-footer nav { display: flex; justify-content: center; gap: 1.8rem; margin-top: .8rem; }
+.site-footer a { font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--gold); }
+.site-footer .ornament { margin-block: 0 1.2rem; }
+
+/* ===== Responsive ===== */
+@media (max-width: 800px) {
+  .project { grid-template-columns: 1fr; grid-template-areas: "plate" "info"; min-height: 0; }
+  .plate { max-height: 17rem; aspect-ratio: 16 / 10; }
+  .site-header { justify-content: center; text-align: center; }
+  .nav-button span { display: none; }
+  .nav-button { padding: .7rem .9rem; }
+}
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* ===== Reading layout ===== */
+.layout { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 2.5rem; align-items: start; padding-block: 1rem 4rem; }
+.toc { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; padding-right: .5rem; }
+.toc summary { cursor: pointer; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); padding-block: .5rem; }
+.toc ol { list-style: none; margin: .5rem 0 0; padding: 0; }
+.toc a { display: grid; grid-template-columns: 2.4rem 1fr; padding: .4rem .6rem; text-decoration: none; font-size: .98rem; line-height: 1.3; border-left: 2px solid transparent; }
+.toc a:hover { color: var(--accent); }
+.toc a[aria-current="true"] { border-left-color: var(--burgundy); color: var(--accent); background: color-mix(in srgb, var(--gold) 14%, transparent); }
+.toc .num { font: italic 500 1rem var(--font-display); color: var(--gold); }
+.reading { background: var(--surface); border: 1px solid var(--rule); box-shadow: 0 18px 40px -18px var(--shadow), inset 0 0 0 6px var(--surface), inset 0 0 0 7px color-mix(in srgb, var(--gold) 55%, transparent); padding: clamp(1.8rem, 5vw, 4rem); }
+.chapter { padding-block: 1rem 2rem; max-width: 40rem; margin-inline: auto; scroll-margin-top: 1rem; }
+.chapter + .chapter::before { content: "✢"; display: block; text-align: center; color: var(--gold); font-size: 1.4rem; margin-bottom: 2rem; }
+.chapter-number { margin: 0; font: italic 500 1.15rem var(--font-display); color: var(--gold); letter-spacing: .08em; text-align: center; }
+.chapter h2 { margin: .2rem 0 1.6rem; font: 600 clamp(1.9rem, 4vw, 2.6rem)/1.12 var(--font-display); color: var(--accent); text-align: center; }
+.chapter h3 { margin: 1.8rem 0 .6rem; font: italic 600 1.4rem var(--font-display); color: var(--accent); }
+.chapter p { margin: 0 0 1.1rem; }
+.chapter .lead::first-letter { float: left; font: 600 4.2rem/.8 var(--font-display); color: var(--burgundy); padding: .3rem .5rem 0 0; }
+:root[data-theme="dark"] .chapter .lead::first-letter { color: var(--accent); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chapter .lead::first-letter { color: var(--accent); } }
+.chapter ul { list-style: none; padding: 0; margin: 0 0 1.2rem; }
+.chapter li { position: relative; padding-left: 1.7rem; margin-bottom: .35rem; }
+.chapter li::before { content: "✢"; position: absolute; left: 0; color: var(--gold); font-size: .9rem; top: .15rem; }
+.chapter blockquote { margin: 1.2rem 0 1.4rem; padding: .2rem 0 .2rem 1.4rem; border-left: 3px solid var(--gold); font-style: italic; }
+.chapter blockquote span { display: block; }
+.chapter blockquote span + span { margin-top: .1rem; }
+.intro .subtitle { font: italic 500 1.5rem var(--font-display); color: var(--muted); margin: 0 auto 1.2rem; }
+.seal { text-align: center; font: italic 500 1.2rem var(--font-display); color: var(--accent); margin: 0 0 1rem; }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .toc { position: static; max-height: none; border-bottom: 1px solid var(--rule); padding-bottom: .8rem; }
+}
+
+.chapter ol.canons { list-style: none; padding: 0; margin: 0 0 1.2rem; counter-reset: c; }
+.chapter ol.canons li { counter-increment: c; padding-left: 2.2rem; }
+.chapter ol.canons li::before { content: counter(c) "."; font: italic 500 1rem var(--font-display); top: .1rem; }
+.chapter blockquote p { margin-bottom: .9rem; }
+.chapter blockquote p:last-child { margin-bottom: 0; }
+.toc ol ol { margin: 0 0 .4rem 2.4rem; }
+.toc .sub a { display: block; font-size: .86rem; color: var(--muted); padding-block: .2rem; }
+.toc .sub a[aria-current="true"] { color: var(--accent); }
+.toc .sub li { margin: 0; }
+.chapter p { text-wrap: pretty; }
+
+.prayer p { font-style: italic; }
+.prayer p.rubric { font-weight: 500; color: var(--accent); }
+.prayer ul { font-style: italic; }
+.byline { text-align: center; font: italic 500 1.2rem var(--font-display); color: var(--muted); margin: -.8rem 0 1.6rem; }
+.chapter:not(.prayer) p:not(.byline) { text-align: left; }
+.chapter ul { font-style: normal; }
+.chapter .chapter-number + h2 { margin-top: .2rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <a class="wordmark" href="#top">Books of the Bible<span>An overview</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#intro">Introduction</a><a href="#law">Old Testament</a><a href="#nt">New Testament</a>
+    </nav>
+    <p class="header-count" aria-hidden="true">Old &amp; New Testaments</p>
+  </header>
+  <main id="top">
+    <section class="intro" aria-labelledby="intro-heading">
+      <div class="ornament" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.5 2h3v7.5H22v3h-8.5V22h-3v-9.5H2v-3h8.5z"/></svg></div>
+      <h1 id="intro-heading">Overview of the Books of the Bible</h1>
+    </section>
+    <div class="layout" id="text">
+      <details class="toc" id="toc" open>
+        <summary>Contents</summary>
+        <nav aria-label="Sections"><ol id="toc-list"><li><a href="#intro"><span class="num">✢</span><span>Introduction</span></a></li><li><a href="#law"><span class="num">✢</span><span>The Law</span></a></li><li><a href="#history"><span class="num">✢</span><span>History</span></a></li><li><a href="#wisdom"><span class="num">✢</span><span>Wisdom</span></a></li><li><a href="#prophecy"><span class="num">✢</span><span>Prophecy</span></a></li><li><a href="#nt"><span class="num">✢</span><span>New Testament</span></a><ol class="sub"><li><a href="#nt-the-four-gospels">The Four Gospels</a></li><li><a href="#nt-acts">Acts</a></li><li><a href="#nt-the-letters-epistles-of-st-paul">The Letters (Epistles) of St. Paul</a></li><li><a href="#nt-the-general-epistles">The General Epistles</a></li><li><a href="#nt-revelation">Revelation</a></li></ol></li></ol></nav>
+      </details>
+      <article class="reading"><section class="chapter" id="intro" aria-labelledby="intro-title"><h2 id="intro-title">Introduction</h2><p class=lead>This introduction is a brief description of each of the forty-nine books of the Old Testament. It is helpful to keep in mind that, like the earliest Christian community, the Orthodox Church of today continues using the Greek version of the Old Testament known as the Septuagint (LXX).</p><p>The Septuagint—referencing the seventy finest Jewish scholars, from all twelve Jewish tribes, who made the translation from the Hebrew into Greek—became the universally accepted version of the Old Testament since the time of its appearance some three centuries before the birth of Christ. Our Lord Jesus Christ, together with His apostles and evangelists, Matthew, Mark, Luke and John, and also Peter and Paul, used this Greek version when quoting the Old Testament in their gospels and epistles.</p><p>These inspired Old Testament books tell the story of God’s dealings with ancient Israel, from approximately 2000 BC until the time of Jesus.</p><p>A study of the Old Testament in the light of the authentic apostolic tradition will lead the reader to Him Who fulfilled the Law and the Prophets as He promised: Our Lord and God and Savior, Jesus Christ.</p><p>This collection of forty-nine Old Testament books is traditionally subdivided into four sections:</p><ul><li>The Five Books of the Law</li><li>The Books of History</li><li>The Books of Wisdom</li><li>The Books of Prophecy</li></ul></section><section class="chapter" id="law" aria-labelledby="law-title"><h2 id="law-title">The Five Books of the Law</h2><ol class="canons"><li>First there are the books of the Law: Genesis, meaning “beginning,” since it recounts the beginning of God’s creation;</li><li>Exodus, which means “exit” or “departure,” referring to the journey of the Hebrews from out of slavery in Egypt;</li><li>Leviticus, a book detailing worship as led by the priests ordained from the tribe of Levi;</li><li>Numbers, whose title is derived from the book’s opening account of the census or numbering of the people of Israel;</li><li>Deuteronomy, meaning “second law,” since it gives a detailed listing of the additional laws given by God through Moses.</li></ol><p class=lead>These first five books of the Old Testament, known jointly as the Pentateuch (penta means “five” in Greek) describe God’s creation of the world, the rebellion of Adam and Eve and the fall of man, and the history of God’s people from the days of Abraham, about 2000 BC, through the days of Moses, dated by many scholars at approximately 1250 BC.</p></section><section class="chapter" id="history" aria-labelledby="history-title"><h2 id="history-title">The Books of History</h2><p class=lead>The second section of the LXX Old Testament is known as the historical books. This group begins with the book of Joshua, the leader of the children of Israel following the death of Moses, who brings God’s people into the promised land after their forty years of wandering in the wilderness. Judges relates to the traditions of the various Hebrew tribes and the exploits of their own particular heroes, the Judges of whom the title speaks, who ruled the nation. The book of Ruth is the charming and heroic account of a Gentile woman who placed herself under the protection of the one true God, and in the process became an ancestor of King David, and of his descendent, Jesus Christ the Messiah of Israel.</p><p>First and Second Kingdoms (First and Second Samuel), whose principle characters are Samuel the faithful prophet, Saul the first king to rule over God’s people, and David, Saul’s successor and the first king of Judah in the south of Palestine, and Israel to the north. The books of Third and Fourth Kingdoms (First and Second Kings) opens with the enthronement of David’s son Solomon and ends with the fall of the kingdom, including the destruction of its capital city of Jerusalem, and the exile of God’s people from Palestine to Babylon.</p><p>First and Second Chronicles (First and Second Paraleipomenon) expand on the history recorded in Third and Fourth Kingdoms. The word Paraleipomenon is transliterated from the Greek and means “that which is omitted” in the two preceding books.</p><p>The books of First and Second Ezra and Nehemiah continue this chronicle of divine history, focusing on the Jewish religious community after its return to Jerusalem from exile in Babylon.</p><p>The final books in the historical section of the Old Testament reveal the stories of people who lived heroic and God-directed lives under foreign domination and during the exile: Tobit, who was taken into captivity by the Assyrians; Judith, the pious and beautiful widow who saved her people from massacre by the invading Assyrian general; Esther, the Jewish queen of Persia who achieved the revocation of Haman’s decree that would have allowed the persecution and mass murder of God’s people; and the Maccabees, the family of the Hasmoneans and their followers, the faithful people who began the revolt and fought the wars of independence against foreign armies occupying their land.</p></section><section class="chapter" id="wisdom" aria-labelledby="wisdom-title"><h2 id="wisdom-title">The Books of Wisdom</h2><p class=lead>The third section of the Old Testament is known as the books of Wisdom. The magnificent Psalms is the hymnal of both ancient Israel and of the Church. The book of Job, which in the canonical Greek LXX comes between Psalms and Proverbs, probes the depths of a man’s unshakable faith in the face of tragedy and innocent suffering. Proverbs is a collection of moral and religious instruction taught to young people after their return from exile in Babylon. Ecclesiastes tells of the preacher who philosophically seeks to understand the meaning of human existence that the good man can find in this life. The moving Song of Songs by Solomon is a collection of lyric poems, written in the language of human love and courtship, which also speaks prophetically of God’s love for His beloved Bride, His Church. The Wisdom of Solomon promises reward and immortality to the righteous, praises wisdom and condemns the folly of idolatry. The Wisdom of Sirach consists of lectures to young people on ethical and religious themes.</p><p>These seven books of Wisdom literature—The Psalms, Job, Proverbs, Ecclesiastes, the Song of Songs, the Wisdom of Solomon, and the Wisdom of Sirach—proclaim that happiness (or “blessedness,” in the language of the Bible) is possible only through faith in and obedience to the one true God.</p></section><section class="chapter" id="prophecy" aria-labelledby="prophecy-title"><h2 id="prophecy-title">The Books of Prophecy</h2><p class=lead>The fourth and final section of the LXX Old Testament includes the books of prophecy, which appear in an order different from the Hebrew and Vulgate collections.</p><p>Hosea gives a message of God’s own redeeming love for His chosen people, even when they spurn Him and prostitute themselves to false gods. Amos is the simple shepherd called by God to denounce a self-satisfied nation for its grave social injustice, abhorrent immorality and its shallow and meaningless piety. Micah foretells the day when nations shall beat their swords into plowshares and their spears into pruning hooks. He speaks of peace reigning over all who do justice, who love kindness, and who walk humbly with God. Joel is the prophet who foretells the outpouring of the Holy Spirit upon all flesh. Obadiah prophesies the return of the exiles from Babylon. Jonah unwillingly accepts God’s command to preach His mercy and forgiveness to a foreign nation.</p><p>Nahum prophesies the defeat of the powerful Assyrian enemy. Habakkuk deals with the perennial question, “How long, O Lord, shall I cry out to You, and You will not hear me?” (Hab 1:2). Zephaniah prophesies the dark days of Judah’s destruction, but promises comfort and conciliation to those who wait patiently for the Lord and serve Him. Haggai, following the return of the exiles, exhorts them to rebuild the destroyed temple in order to unify their disrupted religious life and, more importantly, to prepare for the coming of the long awaited Messiah.</p><p>Zechariah prophesies the image of the messianic Prince of Peace, the Good Shepherd who would lay down His life for the flock. Malachi exhorts God’s people to faithfulness and asserts the fatherhood of God over all nations. He foretells that God will appoint a forerunner, similar to the ancient prophet Elijah (or Elias) who will appear before the Messiah and prepare the world for the coming Day of the Lord.</p><p>Isaiah exhorts the people of God to place their confidence in the Lord, and to lead private and public lives which manifest this reliance. From Isaiah, we hear the prophecies of a Son to be born of a virgin, and of the Suffering Servant—the Messiah—who would be led as an innocent sheep to the slaughter, and by whose stripes we would be healed. Jeremiah severely criticizes God’s people for abandoning the one true God and turning instead to the worship of idols. Baruch was appointed to be read on feast days as a confession of sins. In Lamentations, the author Jeremiah mourns the destruction of the holy city of Jerusalem by the Babylonians. The Epistle of Jeremiah is addressed to those about to be carried off into exile in Babylon.</p><p>Ezekiel, the prophet of the exiles, assures his hearers of the abiding presence of God amongst them, even in exile and servitude. Finally, Daniel writes an apocalyptic or mystical end-time prophecy which is filled with difficult and often obscure signs and symbols. In the Greek LXX, Daniel begins with the heroic story of Susanna and ends with the fascinating account of Bel and the Serpent.</p><p>These forty-nine God-inspired Old Testament books divided into four sections—books of the Law, of History, of Wisdom, and of Prophecy—which serve as an introduction to John the Baptist’s preparation of the world for the coming of the Messiah, who is Isaiah’s Suffering Servant, Zechariah’s Prince of Peace, and the Good Shepherd who lays down His life for the flock.</p></section><section class="chapter" id="nt" aria-labelledby="nt-title"><h2 id="nt-title">The New Testament</h2><h3 id="nt-the-four-gospels">The Four Gospels</h3><p>Matthew, Mark, Luke and John recall the events in the life of Jesus Christ, Son of God and Son of Man. The first three are called the Synoptic Gospels, in that they set forth a “common viewpoint” of the chronology of events and the message of Christ in His life and ministry. Matthew addresses his gospel primarily to fellow Jews. Mark is likely the first gospel to be written, and speaks of Christ as servant of all (Mk 10:45). Luke, himself a physician, reveals the Incarnate Christ and His earthly ancestry. This Son of Man saves and heals the fallen race. John, the last of the four gospels to be written, emphasizes the divinity of Christ, the eternal Son and Word of God, who became Man. John’s gospel further reveals seven miracles of Christ, not all of them in chronological order.</p><h3 id="nt-acts">Acts</h3><p>Written by St. Luke, these are the Acts (or accomplishments) of the Apostles, but mainly of Peter (chapters 1–12) and Paul (chapters 13–28). Acts chronicles the earliest history of the Church from Pentecost through approximately AD 65.</p><h3 id="nt-the-letters-epistles-of-st-paul">The Letters (Epistles) of St. Paul</h3><p>The first nine of Paul’s letters are written to churches. Romans, which begins this section, was the only letter Paul wrote to a community he had not previously visited. Thus, the implication is that much of what he wrote to the church at Rome he preached in other places.</p><p>Most prominent of the cities of first century Greece was Corinth, a center of commerce, immorality and false religion. Predictably, this fledgling church would have to deal with these same matters. First Corinthians is therefore a corrective epistle calling for unity, virtue, forbearance, Eucharistic order and proper use of the gifts of the Holy Spirit. In contrast Second Corinthians recognizes the repentance within the church on the part of many, and St. Paul defends his apostolic authority.</p><p>In Galatians, Paul addresses several churches in Asia Minor, defending his apostleship and calling the faithful to live their lives in the strength of the Holy Spirit instead of in submission to the laws of the old covenant. Ephesians is a marvelous discourse on how the Church should conduct itself. This community is rich in dedication to Christ. Yet just a few decades later the Lord tells them, “you have left your first love” (Rev 2:4).</p><p>Philippians is the epistle of joy. Paul writes from a Roman prison, “Rejoice in the Lord always. Again I will say, rejoice!” (Php 4:4). Colossians presents Christ as “the head of the body, the church …” (Col 1:18), preeminent in all things.</p><p>First Thessalonians, the first letter St. Paul penned, was written to the believers at Thessalonica, a beautiful coastal city of Greece in about AD 51, shortly after Paul planted that Church. This is a letter of encouragement. Second Thessalonians acknowledges persecution and warns of lawlessness, urging the Christians to “stand fast and hold the traditions which you were taught …” (2Th 2:15).</p><p>Next, Paul addresses the following letters to individuals. In First Timothy, the aging apostle speaks to his youthful understudy about effective oversight of the church. In Second Timothy, the last letter St. Paul wrote (see 2Ti 4:6–8), he encourages Timothy to “be strong in the grace that is in Christ Jesus” (2Ti 2:1). Paul is already in prison in Rome (1:8) awaiting martyrdom.</p><p>Titus is sent by Paul to Crete to set the church “in order,” and “appoint elders in every city” (Tts 1:5). If this sounds like the work of a bishop, it is (Tts 1:7, 8), and Titus is consistently named in early Church records as the first bishop of Crete.</p><p>Philemon is a Christian slave-holder, and Paul writes him to receive back Onesimus (Phm 10–16), his runaway slave, who has become a Christian with Paul in Rome.</p><p>Hebrews is the last of the epistles attributed to St. Paul, but with little evidence it was actually written by Paul. It is a general letter to Jewish believers in Christ to continue on in the Faith. It assures them that Christ, the great High Priest in the heavenlies (Heb 8:1), is their once for all sacrifice for sin (Heb 10:10) and victor over death (Heb 12:1, 2).</p><p>James, the brother of the Lord and first bishop of Jerusalem, writes to fellow Jews, “the twelve tribes which are scattered abroad” (Jam 1:1). His message? “Faith without works is dead” (Jam 1:20). Christianity is a belief that behaves.</p><h3 id="nt-the-general-epistles">The General Epistles</h3><p>First Peter, written by the first among the apostles, urges obedience to God and man, willingness to suffer for Christ’s sake, and effective pastoring of the flock. In Second Peter, the apostle discusses divine power for the faithful (deification), divine judgment for false teachers and the Day of the Lord.</p><p>Next, John the Theologian offers three general epistles. First John is a stirring personal testimonial to God’s forgiveness, His love for His children and His gift of eternal life. In Second John, he addresses an “elect lady and her children” (v. 1), urging them to obey the Lord’s commands and beware of deceivers. Third John commends Gaius and Demetrius, and warns against Diotrephes.</p><p>Finally, Jude, the Lord’s brother, writes a short letter exhorting the faithful to contend for the truth and to beware of the devil’s servants. He finishes with a stunning benediction.</p><h3 id="nt-revelation">Revelation</h3><p>Written by St. John the Theologian, he entitles his book “The Revelation of Jesus Christ” (1:1). What the book of Daniel is to the Old Testament, Revelation is to the New Testament. Another title is the Apocalypse, which is a transliteration of the Greek word for “revelation” or “unveiling.” The book speaks prophetically both to current and future events, to judgment and salvation, and ends with the glorious New Jerusalem coming down out of heaven “as a bride adorned for her husband” (21:2).</p></section></article>
+    </div>
+  </main>
+  <footer class="site-footer" id="colophon">
+    <div class="ornament" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.5 2h3v7.5H22v3h-8.5V22h-3v-9.5H2v-3h8.5z"/></svg></div>
+    <p>Overview of the Books of the Bible</p>
+  </footer>
+</div>
+<script>
+if (window.matchMedia("(max-width: 860px)").matches) document.getElementById("toc").open = false;
+const links = [...document.querySelectorAll("#toc a")];
+const targets = links.map((a) => document.getElementById(a.getAttribute("href").slice(1)));
+let ticking = false;
+function spy() {
+  const line = window.innerHeight * 0.3;
+  let active = 0;
+  targets.forEach((el, i) => { if (el.getBoundingClientRect().top < line) active = i; });
+  links.forEach((a, i) => a.setAttribute("aria-current", String(i === active)));
+  ticking = false;
+}
+window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+spy();
+</script>
+</body>
+</html>

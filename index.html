@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bibliotheca Operum · A Digital Project Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* ===== Design tokens ===== */
+:root {
+  --parchment: #E9DFC7;
+  --parchment-deep: #DDD0B2;
+  --burgundy: #641F2D;
+  --gold: #B69A55;
+  --walnut: #49382C;
+  --charcoal: #292723;
+  --bg: var(--parchment);
+  --surface: #F1E9D5;
+  --text: var(--walnut);
+  --muted: #5d5a52;
+  --accent: var(--burgundy);
+  --rule: var(--gold);
+  --shadow: rgba(73, 56, 44, .18);
+  --grain: .06;
+  --font-display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --font-body: "EB Garamond", "Iowan Old Style", Georgia, serif;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1f1c19; --surface: #2a2622; --text: #E9DFC7; --muted: #b9b09b;
+    --accent: #d88a98; --shadow: rgba(0,0,0,.5); --grain: .03; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1f1c19; --surface: #2a2622; --text: #E9DFC7; --muted: #b9b09b;
+  --accent: #d88a98; --shadow: rgba(0,0,0,.5); --grain: .03; color-scheme: dark;
+}
+
+/* ===== Base ===== */
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0; min-height: 100vh; background-color: var(--bg); color: var(--text);
+  font: 1.2rem/1.65 var(--font-body);
+  /* Paper grain: tiny inline SVG noise, no external image */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .15 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  background-blend-mode: multiply;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.page { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+.small-caps { font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; }
+
+/* ===== Header ===== */
+.site-header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 1rem 2rem; padding-block: 1.5rem; border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+.site-header::after { /* thin second rule, like a manuscript frame */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -5px; border-bottom: 1px solid var(--rule); opacity: .5;
+}
+.wordmark { font: 600 1.7rem/1 var(--font-display); letter-spacing: .02em; color: var(--accent); text-decoration: none; }
+.wordmark span { display: block; margin-top: .35rem; font: 400 .72rem var(--font-body); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+.site-nav { display: flex; gap: 1.6rem; align-items: center; }
+.site-nav a { text-decoration: none; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; padding-block: .3rem; border-bottom: 1px solid transparent; }
+.site-nav a:hover { border-color: var(--rule); }
+.header-count { margin: 0; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.header-count strong { color: var(--accent); font-weight: 500; }
+
+/* ===== Introduction ===== */
+.intro { text-align: center; padding-block: clamp(3rem, 8vw, 6rem) 2rem; max-width: 46rem; margin-inline: auto; }
+.intro h1 {
+  margin: 0 0 1.2rem; font: 500 clamp(2.6rem, 7vw, 4.8rem)/1.05 var(--font-display); color: var(--accent); letter-spacing: -.005em;
+}
+.intro h1::first-letter { color: var(--gold); }
+.intro p { margin: 0 auto; color: var(--text); font-style: italic; max-width: 38rem; }
+.ornament { display: flex; align-items: center; gap: 1rem; margin: 2.2rem auto 0; max-width: 22rem; color: var(--gold); }
+.ornament::before, .ornament::after { content: ""; flex: 1; height: 1px; background: currentColor; }
+.ornament svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+
+/* ===== Carousel ===== */
+.collection { padding-block: 2rem 4rem; }
+.carousel { position: relative; }
+.viewport {
+  position: relative; background: var(--surface); border: 1px solid var(--rule);
+  box-shadow: 0 18px 40px -18px var(--shadow), inset 0 0 0 6px var(--surface), inset 0 0 0 7px color-mix(in srgb, var(--gold) 55%, transparent);
+  padding: clamp(1.8rem, 4vw, 3.4rem); overflow: hidden; touch-action: pan-y;
+}
+/* The slide itself is a two-column CSS Grid: information + plate */
+.project {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  grid-template-areas: "info plate"; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; min-height: 26rem;
+}
+.project-info { grid-area: info; }
+.project-plate { grid-area: plate; margin: 0; }
+.project-number { font: italic 500 1.1rem var(--font-display); color: var(--gold); margin: 0 0 .6rem; letter-spacing: .08em; }
+.project-title { margin: 0 0 .5rem; font: 600 clamp(2rem, 4.4vw, 3.1rem)/1.08 var(--font-display); color: var(--accent); }
+.project-category { margin: 0 0 1.2rem; font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.project-description { margin: 0 0 1.4rem; max-width: 34rem; }
+.tag-list { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.8rem; padding: 0; list-style: none; }
+.tag-list li { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; padding: .25rem .7rem; border: 1px solid var(--rule); color: var(--text); }
+.project-actions { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; align-items: center; }
+.button {
+  display: inline-block; padding: .75rem 1.6rem; background: var(--burgundy); color: #F3EBD6; text-decoration: none;
+  font-size: .82rem; letter-spacing: .2em; text-transform: uppercase; border: 1px solid var(--burgundy);
+  transition: background .25s, color .25s;
+}
+.button:hover { background: transparent; color: var(--accent); border-color: var(--accent); }
+.text-link { font-size: .82rem; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: .15rem; }
+.text-link:hover { color: var(--accent); }
+.plate {
+  aspect-ratio: 4 / 5; width: 100%; max-height: 30rem; display: block; margin-inline: auto;
+  border: 1px solid var(--rule); background: var(--parchment-deep); box-shadow: 0 10px 24px -12px var(--shadow);
+}
+:root[data-theme="dark"] .plate { background: #342e28; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plate { background: #342e28; } }
+.project-plate figcaption { margin-top: .7rem; text-align: center; font-style: italic; font-size: .95rem; color: var(--muted); }
+
+/* Controls */
+.controls { display: flex; align-items: center; justify-content: center; gap: 1.6rem; margin-top: 1.8rem; }
+.nav-button {
+  display: inline-flex; align-items: center; gap: .6rem; background: none; color: var(--text); cursor: pointer;
+  font: 400 .8rem var(--font-body); letter-spacing: .2em; text-transform: uppercase;
+  border: 1px solid var(--rule); padding: .65rem 1.2rem; transition: background .25s, color .25s;
+}
+.nav-button:hover { background: var(--burgundy); color: #F3EBD6; border-color: var(--burgundy); }
+.nav-button svg { width: 1rem; height: 1rem; stroke: currentColor; fill: none; stroke-width: 1.5; }
+.counter { font: 500 1.5rem var(--font-display); min-width: 5rem; text-align: center; color: var(--accent); }
+.counter span { color: var(--muted); font-size: 1.1rem; }
+.hint { text-align: center; margin: 1rem 0 0; font-size: .85rem; font-style: italic; color: var(--muted); }
+
+/* ===== Footer ===== */
+.site-footer { border-top: 1px solid var(--rule); padding-block: 2rem 2.5rem; text-align: center; font-size: .95rem; color: var(--muted); }
+.site-footer nav { display: flex; justify-content: center; gap: 1.8rem; margin-top: .8rem; }
+.site-footer a { font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--gold); }
+.site-footer .ornament { margin-block: 0 1.2rem; }
+
+/* ===== Responsive ===== */
+@media (max-width: 800px) {
+  .project { grid-template-columns: 1fr; grid-template-areas: "plate" "info"; min-height: 0; }
+  .plate { max-height: 17rem; aspect-ratio: 16 / 10; }
+  .site-header { justify-content: center; text-align: center; }
+  .nav-button span { display: none; }
+  .nav-button { padding: .7rem .9rem; }
+}
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <a class="wordmark" href="#top">Bibliotheca Operum<span>A digital project library</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#introduction">Preface</a>
+      <a href="#collection">Collection</a>
+      <a href="#colophon">Colophon</a>
+    </nav>
+    <p class="header-count" aria-hidden="true">Collection of <strong id="header-total">4</strong> works</p>
+  </header>
+
+  <main id="top">
+    <section class="intro" id="introduction" aria-labelledby="intro-title">
+      <h1 id="intro-title">A library of works, kept with care</h1>
+      <p>Each project here is shelved like a folio in a small archive: one at a time, with its purpose, its materials, and a path to read the source. Turn the page to continue.</p>
+      <div class="ornament" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M10.5 2h3v7.5H22v3h-8.5V22h-3v-9.5H2v-3h8.5z"/></svg>
+      </div>
+    </section>
+
+    <section class="collection" id="collection" aria-labelledby="collection-title">
+      <h2 id="collection-title" class="visually-hidden">Project collection</h2>
+      <div class="carousel" role="group" aria-roledescription="carousel" aria-label="Projects">
+        <div class="viewport" id="viewport">
+          <article class="project" id="project" aria-live="polite" aria-atomic="true">
+            <div class="project-info">
+              <p class="project-number" id="p-number"></p>
+              <h3 class="project-title" id="p-title"></h3>
+              <p class="project-category" id="p-category"></p>
+              <p class="project-description" id="p-description"></p>
+              <ul class="tag-list" id="p-tech" aria-label="Technologies used"></ul>
+              <div class="project-actions">
+                <a class="button" id="p-live" target="_blank" rel="noopener">View project</a>
+                <a class="text-link" id="p-github" target="_blank" rel="noopener">Source code</a>
+              </div>
+            </div>
+            <figure class="project-plate">
+              <div id="p-image"></div>
+              <figcaption id="p-caption"></figcaption>
+            </figure>
+          </article>
+        </div>
+
+        <div class="controls">
+          <button class="nav-button" id="prev" type="button" aria-label="Previous project">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Previous</span>
+          </button>
+          <p class="counter" aria-label="Current project"><b id="counter-current">1</b> <span>of <i id="counter-total">4</i></span></p>
+          <button class="nav-button" id="next" type="button" aria-label="Next project">
+            <span>Next</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <p class="hint">Use the arrow keys or swipe to turn the page.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="colophon">
+    <div class="ornament" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.5 2h3v7.5H22v3h-8.5V22h-3v-9.5H2v-3h8.5z"/></svg></div>
+    <p>© <span id="year">2026</span> Bibliotheca Operum. Set in Cormorant Garamond and EB Garamond.</p>
+    <nav aria-label="Footer">
+      <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:hello@example.com">Contact</a>
+    </nav>
+  </footer>
+</div>
+
+<script>
+/* =====================================================================
+   PROJECT DATA — edit this array to add, change, or remove projects.
+   The carousel logic below never needs to change.
+   `image` is a motif name drawn as an inline SVG plate (or use a URL
+   to your own optimised image: the renderer handles both).
+   ===================================================================== */
+const projects = [
+  {
+    id: 1,
+    title: "The Orthodox Church",
+    category: "The Orthodox Church",
+    description: "The Orthodox church",
+    image: "cross",
+    technologies: ["HTML", "CSS", "JS"],
+    liveUrl: "./The_Orthodox_Church/index.html",
+    githubUrl: "https://github.com/porcunanet"
+  },
+  
+  {
+  id: 2,
+    title: "Welcome To The Orthodox Church",
+    category: "Welcome To The Orthodox Church",
+    description: "Welcome To The Orthodox Church",
+    image: "cross",
+    technologies: ["HTML", "CSS", "JS"],
+    liveUrl: "./Welcome/index.html",
+    githubUrl: "https://github.com/"
+  },
+
+  {
+    id: 3,
+    title: "The Didache",
+    category: "Early Christian Manuscript",
+    description: "The Didache is a brief first- or second-century early Christian treatise that covers moral instruction, baptism, fasting, Eucharist prayers, church leadership, and eschatology.",
+    image: "cross",
+    technologies: ["HTML", "CSS", "JS"],
+    liveUrl: "./Didache/index.html",
+    githubUrl: "https://github.com/porcunanet"
+  },
+  {
+    id: 4,
+    title: "Councils of the Church",
+    category: "Councils of the Church",
+    description: "Councils of the Church",
+    image: "cross",
+    technologies: ["HTML", "CSS", "JS"],
+    liveUrl: "./Councils/index.html",
+    githubUrl: "https://github.com/"
+  },
+  {
+    id: 5,
+    title: "Overview of the Bible",
+    category: "Bible Study",
+    description: "An overview of the Bible",
+    image: "cross",
+    technologies: ["HTML", "CSS", "JS"],
+    liveUrl: "./Overview_of_the_Bible/index.html",
+    githubUrl: "https://github.com/"
+  },
+  {
+    id: 6,
+    title: "Prayers In Times of Need",
+    category: "Prayers In Times of Need",
+    description: "Prayers In Times of Need",
+    image: "cross",
+    technologies: ["HTML", "CSS", "JS"],
+    liveUrl: "./Prayers/index.html",
+    githubUrl: "https://github.com/"
+  },
+  {
+    id: 7,
+    title: "Baptism and the Orthodox Church",
+    category: "Baptism and the Orthodox Church",
+    description: "Baptism and the Orthodox ChurchB",
+    image: "cross",
+    technologies: ["HTML", "CSS", "JS"],
+    liveUrl: "./Baptism/index.html",
+    githubUrl: "https://github.com/"
+  },
+  {
+    id: 8,
+    title: "The Nativity of Christ",
+    category: "The Nativity of Christ",
+    description: "The Nativity of Christ",
+    image: "cross",
+    technologies: ["HTML", "CSS", "JS"],
+    liveUrl: "./Nativit/index.html",
+    githubUrl: "https://github.com/"
+  },
+  {
+    id: 9,
+    title: "Saint Nektarios of Aegina",
+    category: "Saint Nektarios of Aegina",
+    description: "Saint Nektarios of Aegina",
+    image: "cross",
+    technologies: ["HTML", "CSS", "JS"],
+    liveUrl: "./St_Nektarios/index.html",
+    githubUrl: "https://github.com/"
+  }
+];
+
+/* =====================================================================
+   PLATE ARTWORK — restrained geometric motifs in burgundy and gold.
+   ===================================================================== */
+const MOTIFS = {
+  cross: `<path d="M92 40h16v52h52v16h-52v52h-16v-52H40V92h52z" fill="#B69A55"/><circle cx="100" cy="100" r="13" fill="#641F2D"/><path d="M100 30l6 10h-12zM100 170l6-10h-12zM30 100l10-6v12zM170 100l-10-6v12z" fill="#641F2D"/>`,
+  rosette: `<g fill="none" stroke="#641F2D" stroke-width="2">${[0,45,90,135].map(a=>`<ellipse cx="100" cy="100" rx="62" ry="24" transform="rotate(${a} 100 100)"/>`).join("")}</g><circle cx="100" cy="100" r="12" fill="#B69A55"/><circle cx="100" cy="100" r="70" fill="none" stroke="#B69A55" stroke-width="2"/>`,
+  arches: `<g fill="none" stroke="#B69A55" stroke-width="3"><path d="M40 170V95a30 30 0 0 1 60 0v75M100 170V95a30 30 0 0 1 60 0v75"/></g><g fill="none" stroke="#641F2D" stroke-width="2"><path d="M52 170V97a18 18 0 0 1 36 0v73M112 170V97a18 18 0 0 1 36 0v73"/></g><path d="M30 170h140" stroke="#B69A55" stroke-width="3"/><circle cx="70" cy="50" r="5" fill="#641F2D"/><circle cx="130" cy="50" r="5" fill="#641F2D"/>`,
+  lattice: `<g stroke="#B69A55" stroke-width="2">${[0,1,2,3,4].map(i=>`<path d="M${40+i*30} 40v120M40 ${40+i*30}h120"/>`).join("")}</g><g fill="#641F2D">${[0,1,2,3,4].flatMap(i=>[0,1,2,3,4].map(j=>(i+j)%2===0?`<rect x="${34+i*30}" y="${34+j*30}" width="12" height="12" transform="rotate(45 ${40+i*30} ${40+j*30})"/>`:"")).join("")}</g>`
+};
+
+/** Build the visual for a project: an inline SVG plate or an <img>. */
+function renderPlate(project) {
+  if (MOTIFS[project.image]) {
+    return `<svg class="plate" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Decorative plate for ${project.title}">
+      <rect x="8" y="8" width="184" height="184" fill="none" stroke="#B69A55" stroke-width="1.5"/>
+      <rect x="14" y="14" width="172" height="172" fill="none" stroke="#B69A55" stroke-width=".6"/>
+      ${MOTIFS[project.image]}</svg>`;
+  }
+  return `<img class="plate" src="${project.image}" alt="Preview of ${project.title}" loading="lazy">`;
+}
+
+/* =====================================================================
+   CAROUSEL LOGIC
+   ===================================================================== */
+const $ = (id) => document.getElementById(id);
+const roman = (n) => ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"][n] || String(n);
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let current = 0;
+let busy = false;
+
+/** Write the project at `index` into the slide. */
+function fill(index) {
+  const p = projects[index];
+  $("p-number").textContent = `Folio ${roman(index + 1)}`;
+  $("p-title").textContent = p.title;
+  $("p-category").textContent = p.category;
+  $("p-description").textContent = p.description;
+  $("p-tech").innerHTML = p.technologies.map((t) => `<li>${t}</li>`).join("");
+  $("p-live").href = p.liveUrl;
+  $("p-live").setAttribute("aria-label", `View project: ${p.title}`);
+  $("p-github").href = p.githubUrl;
+  $("p-github").setAttribute("aria-label", `Source code for ${p.title}`);
+  $("p-image").innerHTML = renderPlate(p);
+  $("p-caption").textContent = `Plate ${roman(index + 1)}. ${p.title}`;
+  $("counter-current").textContent = index + 1;
+}
+
+/** Move by `step` (+1 / -1). Loops at either end. Animates unless reduced motion is set. */
+async function go(step) {
+  if (busy) return;
+  busy = true;
+  const slide = $("project");
+  const next = (current + step + projects.length) % projects.length;
+  if (reduceMotion.matches || !slide.animate) {
+    current = next; fill(current); busy = false; return;
+  }
+  const shift = 36 * step;
+  await slide.animate(
+    [{ opacity: 1, transform: "translateX(0)" }, { opacity: 0, transform: `translateX(${-shift}px)` }],
+    { duration: 260, easing: "ease-in", fill: "forwards" }
+  ).finished;
+  current = next; fill(current);
+  await slide.animate(
+    [{ opacity: 0, transform: `translateX(${shift}px)` }, { opacity: 1, transform: "translateX(0)" }],
+    { duration: 380, easing: "cubic-bezier(.2,.7,.2,1)", fill: "forwards" }
+  ).finished;
+  slide.getAnimations().forEach((a) => a.cancel());
+  busy = false;
+}
+
+/** Initialise counts and event listeners. */
+function init() {
+  $("counter-total").textContent = projects.length;
+  $("header-total").textContent = projects.length;
+  $("year").textContent = new Date().getFullYear();
+  fill(current);
+
+  $("prev").addEventListener("click", () => go(-1));
+  $("next").addEventListener("click", () => go(1));
+
+  // Keyboard: arrow keys, unless the person is typing in a field
+  document.addEventListener("keydown", (e) => {
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.key === "ArrowLeft") go(-1);
+    if (e.key === "ArrowRight") go(1);
+  });
+
+  // Touch: a horizontal swipe longer than 50px turns the page
+  let startX = 0, startY = 0;
+  const viewport = $("viewport");
+  viewport.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }, { passive: true });
+  viewport.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+  }, { passive: true });
+}
+init();
+</script>
+</body>
+</html>

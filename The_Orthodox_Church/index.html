@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Orthodox Church · The Apostolic Faith Since the First Century</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* ===== Design tokens ===== */
+:root {
+  --parchment: #E9DFC7;
+  --parchment-deep: #DDD0B2;
+  --burgundy: #641F2D;
+  --gold: #B69A55;
+  --walnut: #49382C;
+  --charcoal: #292723;
+  --bg: var(--parchment);
+  --surface: #F1E9D5;
+  --text: var(--walnut);
+  --muted: #5d5a52;
+  --accent: var(--burgundy);
+  --rule: var(--gold);
+  --shadow: rgba(73, 56, 44, .18);
+  --grain: .06;
+  --font-display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --font-body: "EB Garamond", "Iowan Old Style", Georgia, serif;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1f1c19; --surface: #2a2622; --text: #E9DFC7; --muted: #b9b09b;
+    --accent: #d88a98; --shadow: rgba(0,0,0,.5); --grain: .03; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1f1c19; --surface: #2a2622; --text: #E9DFC7; --muted: #b9b09b;
+  --accent: #d88a98; --shadow: rgba(0,0,0,.5); --grain: .03; color-scheme: dark;
+}
+
+/* ===== Base ===== */
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0; min-height: 100vh; background-color: var(--bg); color: var(--text);
+  font: 1.2rem/1.65 var(--font-body);
+  /* Paper grain: tiny inline SVG noise, no external image */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .15 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  background-blend-mode: multiply;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.page { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+.small-caps { font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; }
+
+/* ===== Header ===== */
+.site-header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 1rem 2rem; padding-block: 1.5rem; border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+.site-header::after { /* thin second rule, like a manuscript frame */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -5px; border-bottom: 1px solid var(--rule); opacity: .5;
+}
+.wordmark { font: 600 1.7rem/1 var(--font-display); letter-spacing: .02em; color: var(--accent); text-decoration: none; }
+.wordmark span { display: block; margin-top: .35rem; font: 400 .72rem var(--font-body); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+.site-nav { display: flex; gap: 1.6rem; align-items: center; }
+.site-nav a { text-decoration: none; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; padding-block: .3rem; border-bottom: 1px solid transparent; }
+.site-nav a:hover { border-color: var(--rule); }
+.header-count { margin: 0; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.header-count strong { color: var(--accent); font-weight: 500; }
+
+/* ===== Introduction ===== */
+.intro { text-align: center; padding-block: clamp(3rem, 8vw, 6rem) 2rem; max-width: 46rem; margin-inline: auto; }
+.intro h1 {
+  margin: 0 0 1.2rem; font: 500 clamp(2.6rem, 7vw, 4.8rem)/1.05 var(--font-display); color: var(--accent); letter-spacing: -.005em;
+}
+.intro h1::first-letter { color: var(--gold); }
+.intro p { margin: 0 auto; color: var(--text); font-style: italic; max-width: 38rem; }
+.ornament { display: flex; align-items: center; gap: 1rem; margin: 2.2rem auto 0; max-width: 22rem; color: var(--gold); }
+.ornament::before, .ornament::after { content: ""; flex: 1; height: 1px; background: currentColor; }
+.ornament svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+
+/* ===== Carousel ===== */
+.collection { padding-block: 2rem 4rem; }
+.carousel { position: relative; }
+.viewport {
+  position: relative; background: var(--surface); border: 1px solid var(--rule);
+  box-shadow: 0 18px 40px -18px var(--shadow), inset 0 0 0 6px var(--surface), inset 0 0 0 7px color-mix(in srgb, var(--gold) 55%, transparent);
+  padding: clamp(1.8rem, 4vw, 3.4rem); overflow: hidden; touch-action: pan-y;
+}
+/* The slide itself is a two-column CSS Grid: information + plate */
+.project {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  grid-template-areas: "info plate"; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; min-height: 26rem;
+}
+.project-info { grid-area: info; }
+.project-plate { grid-area: plate; margin: 0; }
+.project-number { font: italic 500 1.1rem var(--font-display); color: var(--gold); margin: 0 0 .6rem; letter-spacing: .08em; }
+.project-title { margin: 0 0 .5rem; font: 600 clamp(2rem, 4.4vw, 3.1rem)/1.08 var(--font-display); color: var(--accent); }
+.project-category { margin: 0 0 1.2rem; font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.project-description { margin: 0 0 1.4rem; max-width: 34rem; }
+.tag-list { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.8rem; padding: 0; list-style: none; }
+.tag-list li { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; padding: .25rem .7rem; border: 1px solid var(--rule); color: var(--text); }
+.project-actions { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; align-items: center; }
+.button {
+  display: inline-block; padding: .75rem 1.6rem; background: var(--burgundy); color: #F3EBD6; text-decoration: none;
+  font-size: .82rem; letter-spacing: .2em; text-transform: uppercase; border: 1px solid var(--burgundy);
+  transition: background .25s, color .25s;
+}
+.button:hover { background: transparent; color: var(--accent); border-color: var(--accent); }
+.text-link { font-size: .82rem; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: .15rem; }
+.text-link:hover { color: var(--accent); }
+.plate {
+  aspect-ratio: 4 / 5; width: 100%; max-height: 30rem; display: block; margin-inline: auto;
+  border: 1px solid var(--rule); background: var(--parchment-deep); box-shadow: 0 10px 24px -12px var(--shadow);
+}
+:root[data-theme="dark"] .plate { background: #342e28; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plate { background: #342e28; } }
+.project-plate figcaption { margin-top: .7rem; text-align: center; font-style: italic; font-size: .95rem; color: var(--muted); }
+
+/* Controls */
+.controls { display: flex; align-items: center; justify-content: center; gap: 1.6rem; margin-top: 1.8rem; }
+.nav-button {
+  display: inline-flex; align-items: center; gap: .6rem; background: none; color: var(--text); cursor: pointer;
+  font: 400 .8rem var(--font-body); letter-spacing: .2em; text-transform: uppercase;
+  border: 1px solid var(--rule); padding: .65rem 1.2rem; transition: background .25s, color .25s;
+}
+.nav-button:hover { background: var(--burgundy); color: #F3EBD6; border-color: var(--burgundy); }
+.nav-button svg { width: 1rem; height: 1rem; stroke: currentColor; fill: none; stroke-width: 1.5; }
+.counter { font: 500 1.5rem var(--font-display); min-width: 5rem; text-align: center; color: var(--accent); }
+.counter span { color: var(--muted); font-size: 1.1rem; }
+.hint { text-align: center; margin: 1rem 0 0; font-size: .85rem; font-style: italic; color: var(--muted); }
+
+/* ===== Footer ===== */
+.site-footer { border-top: 1px solid var(--rule); padding-block: 2rem 2.5rem; text-align: center; font-size: .95rem; color: var(--muted); }
+.site-footer nav { display: flex; justify-content: center; gap: 1.8rem; margin-top: .8rem; }
+.site-footer a { font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--gold); }
+.site-footer .ornament { margin-block: 0 1.2rem; }
+
+/* ===== Responsive ===== */
+@media (max-width: 800px) {
+  .project { grid-template-columns: 1fr; grid-template-areas: "plate" "info"; min-height: 0; }
+  .plate { max-height: 17rem; aspect-ratio: 16 / 10; }
+  .site-header { justify-content: center; text-align: center; }
+  .nav-button span { display: none; }
+  .nav-button { padding: .7rem .9rem; }
+}
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+.intro { padding-block: clamp(2.5rem, 7vw, 5rem) 1.5rem; }
+.intro .subtitle { font: italic 500 1.6rem var(--font-display); color: var(--muted); margin: 0 auto; }
+.intro .ornament { margin: 0 auto 1.6rem; }
+.intro .ornament svg { width: 2.2rem; height: 2.2rem; }
+.reading { background: var(--surface); border: 1px solid var(--rule); box-shadow: 0 18px 40px -18px var(--shadow), inset 0 0 0 6px var(--surface), inset 0 0 0 7px color-mix(in srgb, var(--gold) 55%, transparent); padding: clamp(1.8rem, 5vw, 4rem); margin-block: 2rem 4rem; }
+.doctrine { max-width: 40rem; margin-inline: auto; padding-block: 1rem 2rem; scroll-margin-top: 1rem; }
+.doctrine + .doctrine::before { content: "\271F"; display: block; text-align: center; color: var(--gold); font-size: 1.5rem; margin-bottom: 2rem; }
+.doctrine h2 { margin: 0 0 1.6rem; font: 600 clamp(2rem, 4.4vw, 2.8rem)/1.1 var(--font-display); color: var(--accent); text-align: center; }
+.doctrine p { margin: 0 0 1.1rem; }
+.doctrine .lead::first-letter { float: left; font: 600 4.2rem/.8 var(--font-display); color: var(--burgundy); padding: .3rem .5rem 0 0; }
+:root[data-theme="dark"] .doctrine .lead::first-letter { color: var(--accent); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .doctrine .lead::first-letter { color: var(--accent); } }
+.doctrine blockquote { margin: 1.6rem 0; padding: .4rem 0 .4rem 1.4rem; border-left: 3px solid var(--gold); font: italic 500 1.35rem/1.5 var(--font-display); color: var(--accent); }
+.doctrine cite { font-style: normal; }
+.seal { text-align: center; font: italic 500 1.3rem var(--font-display); color: var(--accent); margin: 0; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <a class="wordmark" href="#top">The Orthodox Church<span>The apostolic faith</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#doctrine">Doctrine</a>
+      <a href="#worship">Worship</a>
+      <a href="#values">Values</a>
+    </nav>
+    <p class="header-count" aria-hidden="true">Three teachings</p>
+  </header>
+
+  <main id="top">
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="ornament" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.5 2h3v7.5H22v3h-8.5V22h-3v-9.5H2v-3h8.5z"/></svg></div>
+      <h1 id="intro-title">The Orthodox Church</h1>
+      <p class="subtitle">The Apostolic Faith Since the First Century</p>
+    </section>
+
+    <article class="reading">
+      <section class="doctrine" id="doctrine" aria-labelledby="doctrine-title">
+        <h2 id="doctrine-title">Orthodox Doctrine</h2>
+        <p class="lead">In the years after Jesus’ Resurrection, apostles and missionaries traveled throughout the known world spreading the Gospel. Soon five major locations were established as the centers for the faith: Jerusalem, Antioch, Rome, Alexandria, and Constantinople. In the year 1054 the Roman church broke from this united Church, and five hundred years later Protestant churches began breaking away from Rome. But the original Church has remained united in the Apostolic Faith since the first century. This is Orthodoxy.</p>
+        <p>One of the tasks of the early Church was defining and defending orthodox theology against the battering waves of heresies. These heresies often appeared in disputes over the nature of the Trinity, or how Jesus could be both God and Man. Church councils were called to search the Scriptures and put into words the common faith, forming a bedrock of certainty that could stand for all ages. From that time, the Church has been called “Orthodox” which means “right belief” or “right praise”.</p>
+        <blockquote>The Nicene Creed originated at the Council of Nicea in A.D 325 and is the central Orthodox statement of faith, a preeminent example of the work of the councils.</blockquote>
+        <p>Built on the foundation of Christ and his Apostles, our faith has had nothing added to it, and nothing can be added. It is complete.</p>
+      </section>
+
+      <section class="doctrine" id="worship" aria-labelledby="worship-title">
+        <h2 id="worship-title">Orthodox Worship</h2>
+        <p class="lead">Orthodox churches still use forms of worship that were practiced in the first centuries. Our worship is based to a great extent on passages from Scripture. We sing most of the service, joining our voices in simple harmony to ancient melodies. Our worship is focused on God, not on our own enjoyment, fulfillment, or fellowship. We come into the presence of God with awe, aware of our fallenness and His great mercy. We seek forgiveness and rejoice in the great gift of salvation so freely given. Our worship is filled with repentance, gratitude, and unending praise.</p>
+        <p>We try, as best we can, to make our worship beautiful. The example of Scripture shows us that God’s design for tabernacle worship (Exodus 25, 26) included gold, silver, precious stones, blue and purple cloth, embroidery, incense, bells, and anointing oil. Likewise, in St. John’s vision of heavenly worship (Revelation 4) there are precious stones, gold, thrones, crowns, white robes, crystal, and incense. From the beginning to the end of the Scripture, worship is offered with as much beauty as possible. While a new mission’s finances may call for simple appointments, our hearts come to worship seeking to pour out at the feet of Christ all the precious ointment we possess.</p>
+        <blockquote>A common misconception is that awe-filled, beautiful worship must be rigid, formal, and cold. Orthodox worship shatters that stereotype.</blockquote>
+        <p>The liturgy is not a performance, but an opportunity to come together as a family of faith before our beloved Father. True Orthodox worship is comfortable, warm, and joyful. It could be nothing less in His heavenly presence.</p>
+      </section>
+
+      <section class="doctrine" id="values" aria-labelledby="values-title">
+        <h2 id="values-title">Orthodox Values</h2>
+        <p class="lead">Values that are usually termed “Judeo-Christian” have never left Orthodoxy. We believe that sexual expression is a treasured gift, one to be exercised only within marriage. Persons with homosexual or other extramarital sexual impulses are welcomed as fellow servants of God, receiving loving support as they make an offering to God of their chastity. Marriage is a commitment for life. Divorce is a very grave action, and remarriage after divorce a concession to human weakness, undertaken with repentance.</p>
+        <p>Orthodoxy has stood against abortion since the earliest days of the Church. The Didache (circa A.D 110) states: “Do not murder a child by abortion or kill a newborn infant.” In the midst of a culture which freely practiced abortion, infanticide, and the exposure of infants, early Christians were a consistent voice against violence, as the Orthodox Church continues to be today.</p>
+        <p>Caring for the poor and disadvantaged has always been a concern for the Orthodox. The strong sermons of St. John Chrysostom, written in the fourth century, bear witness to the importance of this Christian responsibility. The Church continues to see its mission in light of the whole person, body and soul.</p>
+        <blockquote>Orthodox believers are right, left, and center on many issues. But where Scripture and the witness of the early Church guide us, there is no controversy. We uphold and obey God’s will.</blockquote>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p class="seal">✟ The Orthodox Church – Standing in the Apostolic Faith ✟</p>
+  </footer>
+</div>
+</body>
+</html>

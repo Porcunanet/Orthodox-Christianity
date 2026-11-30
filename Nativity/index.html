@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Nativity · God Becomes Human to Show Us the Way</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+
+/* ===== Design tokens ===== */
+:root {
+  --parchment: #E9DFC7;
+  --parchment-deep: #DDD0B2;
+  --burgundy: #641F2D;
+  --gold: #B69A55;
+  --walnut: #49382C;
+  --charcoal: #292723;
+  --bg: var(--parchment);
+  --surface: #F1E9D5;
+  --text: var(--walnut);
+  --muted: #5d5a52;
+  --accent: var(--burgundy);
+  --rule: var(--gold);
+  --shadow: rgba(73, 56, 44, .18);
+  --grain: .06;
+  --font-display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --font-body: "EB Garamond", "Iowan Old Style", Georgia, serif;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1f1c19; --surface: #2a2622; --text: #E9DFC7; --muted: #b9b09b;
+    --accent: #d88a98; --shadow: rgba(0,0,0,.5); --grain: .03; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1f1c19; --surface: #2a2622; --text: #E9DFC7; --muted: #b9b09b;
+  --accent: #d88a98; --shadow: rgba(0,0,0,.5); --grain: .03; color-scheme: dark;
+}
+
+/* ===== Base ===== */
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0; min-height: 100vh; background-color: var(--bg); color: var(--text);
+  font: 1.2rem/1.65 var(--font-body);
+  /* Paper grain: tiny inline SVG noise, no external image */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .15 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  background-blend-mode: multiply;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.page { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+.small-caps { font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; }
+
+/* ===== Header ===== */
+.site-header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 1rem 2rem; padding-block: 1.5rem; border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+.site-header::after { /* thin second rule, like a manuscript frame */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -5px; border-bottom: 1px solid var(--rule); opacity: .5;
+}
+.wordmark { font: 600 1.7rem/1 var(--font-display); letter-spacing: .02em; color: var(--accent); text-decoration: none; }
+.wordmark span { display: block; margin-top: .35rem; font: 400 .72rem var(--font-body); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+.site-nav { display: flex; gap: 1.6rem; align-items: center; }
+.site-nav a { text-decoration: none; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; padding-block: .3rem; border-bottom: 1px solid transparent; }
+.site-nav a:hover { border-color: var(--rule); }
+.header-count { margin: 0; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.header-count strong { color: var(--accent); font-weight: 500; }
+
+/* ===== Introduction ===== */
+.intro { text-align: center; padding-block: clamp(3rem, 8vw, 6rem) 2rem; max-width: 46rem; margin-inline: auto; }
+.intro h1 {
+  margin: 0 0 1.2rem; font: 500 clamp(2.6rem, 7vw, 4.8rem)/1.05 var(--font-display); color: var(--accent); letter-spacing: -.005em;
+}
+.intro h1::first-letter { color: var(--gold); }
+.intro p { margin: 0 auto; color: var(--text); font-style: italic; max-width: 38rem; }
+.ornament { display: flex; align-items: center; gap: 1rem; margin: 2.2rem auto 0; max-width: 22rem; color: var(--gold); }
+.ornament::before, .ornament::after { content: ""; flex: 1; height: 1px; background: currentColor; }
+.ornament svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+
+/* ===== Carousel ===== */
+.collection { padding-block: 2rem 4rem; }
+.carousel { position: relative; }
+.viewport {
+  position: relative; background: var(--surface); border: 1px solid var(--rule);
+  box-shadow: 0 18px 40px -18px var(--shadow), inset 0 0 0 6px var(--surface), inset 0 0 0 7px color-mix(in srgb, var(--gold) 55%, transparent);
+  padding: clamp(1.8rem, 4vw, 3.4rem); overflow: hidden; touch-action: pan-y;
+}
+/* The slide itself is a two-column CSS Grid: information + plate */
+.project {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  grid-template-areas: "info plate"; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; min-height: 26rem;
+}
+.project-info { grid-area: info; }
+.project-plate { grid-area: plate; margin: 0; }
+.project-number { font: italic 500 1.1rem var(--font-display); color: var(--gold); margin: 0 0 .6rem; letter-spacing: .08em; }
+.project-title { margin: 0 0 .5rem; font: 600 clamp(2rem, 4.4vw, 3.1rem)/1.08 var(--font-display); color: var(--accent); }
+.project-category { margin: 0 0 1.2rem; font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.project-description { margin: 0 0 1.4rem; max-width: 34rem; }
+.tag-list { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.8rem; padding: 0; list-style: none; }
+.tag-list li { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; padding: .25rem .7rem; border: 1px solid var(--rule); color: var(--text); }
+.project-actions { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; align-items: center; }
+.button {
+  display: inline-block; padding: .75rem 1.6rem; background: var(--burgundy); color: #F3EBD6; text-decoration: none;
+  font-size: .82rem; letter-spacing: .2em; text-transform: uppercase; border: 1px solid var(--burgundy);
+  transition: background .25s, color .25s;
+}
+.button:hover { background: transparent; color: var(--accent); border-color: var(--accent); }
+.text-link { font-size: .82rem; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: .15rem; }
+.text-link:hover { color: var(--accent); }
+.plate {
+  aspect-ratio: 4 / 5; width: 100%; max-height: 30rem; display: block; margin-inline: auto;
+  border: 1px solid var(--rule); background: var(--parchment-deep); box-shadow: 0 10px 24px -12px var(--shadow);
+}
+:root[data-theme="dark"] .plate { background: #342e28; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plate { background: #342e28; } }
+.project-plate figcaption { margin-top: .7rem; text-align: center; font-style: italic; font-size: .95rem; color: var(--muted); }
+
+/* Controls */
+.controls { display: flex; align-items: center; justify-content: center; gap: 1.6rem; margin-top: 1.8rem; }
+.nav-button {
+  display: inline-flex; align-items: center; gap: .6rem; background: none; color: var(--text); cursor: pointer;
+  font: 400 .8rem var(--font-body); letter-spacing: .2em; text-transform: uppercase;
+  border: 1px solid var(--rule); padding: .65rem 1.2rem; transition: background .25s, color .25s;
+}
+.nav-button:hover { background: var(--burgundy); color: #F3EBD6; border-color: var(--burgundy); }
+.nav-button svg { width: 1rem; height: 1rem; stroke: currentColor; fill: none; stroke-width: 1.5; }
+.counter { font: 500 1.5rem var(--font-display); min-width: 5rem; text-align: center; color: var(--accent); }
+.counter span { color: var(--muted); font-size: 1.1rem; }
+.hint { text-align: center; margin: 1rem 0 0; font-size: .85rem; font-style: italic; color: var(--muted); }
+
+/* ===== Footer ===== */
+.site-footer { border-top: 1px solid var(--rule); padding-block: 2rem 2.5rem; text-align: center; font-size: .95rem; color: var(--muted); }
+.site-footer nav { display: flex; justify-content: center; gap: 1.8rem; margin-top: .8rem; }
+.site-footer a { font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--gold); }
+.site-footer .ornament { margin-block: 0 1.2rem; }
+
+/* ===== Responsive ===== */
+@media (max-width: 800px) {
+  .project { grid-template-columns: 1fr; grid-template-areas: "plate" "info"; min-height: 0; }
+  .plate { max-height: 17rem; aspect-ratio: 16 / 10; }
+  .site-header { justify-content: center; text-align: center; }
+  .nav-button span { display: none; }
+  .nav-button { padding: .7rem .9rem; }
+}
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* ===== Reading layout ===== */
+.layout { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 2.5rem; align-items: start; padding-block: 1rem 4rem; }
+.toc { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; padding-right: .5rem; }
+.toc summary { cursor: pointer; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); padding-block: .5rem; }
+.toc ol { list-style: none; margin: .5rem 0 0; padding: 0; }
+.toc a { display: grid; grid-template-columns: 2.4rem 1fr; padding: .4rem .6rem; text-decoration: none; font-size: .98rem; line-height: 1.3; border-left: 2px solid transparent; }
+.toc a:hover { color: var(--accent); }
+.toc a[aria-current="true"] { border-left-color: var(--burgundy); color: var(--accent); background: color-mix(in srgb, var(--gold) 14%, transparent); }
+.toc .num { font: italic 500 1rem var(--font-display); color: var(--gold); }
+.reading { background: var(--surface); border: 1px solid var(--rule); box-shadow: 0 18px 40px -18px var(--shadow), inset 0 0 0 6px var(--surface), inset 0 0 0 7px color-mix(in srgb, var(--gold) 55%, transparent); padding: clamp(1.8rem, 5vw, 4rem); }
+.chapter { padding-block: 1rem 2rem; max-width: 40rem; margin-inline: auto; scroll-margin-top: 1rem; }
+.chapter + .chapter::before { content: "✢"; display: block; text-align: center; color: var(--gold); font-size: 1.4rem; margin-bottom: 2rem; }
+.chapter-number { margin: 0; font: italic 500 1.15rem var(--font-display); color: var(--gold); letter-spacing: .08em; text-align: center; }
+.chapter h2 { margin: .2rem 0 1.6rem; font: 600 clamp(1.9rem, 4vw, 2.6rem)/1.12 var(--font-display); color: var(--accent); text-align: center; }
+.chapter h3 { margin: 1.8rem 0 .6rem; font: italic 600 1.4rem var(--font-display); color: var(--accent); }
+.chapter p { margin: 0 0 1.1rem; }
+.chapter .lead::first-letter { float: left; font: 600 4.2rem/.8 var(--font-display); color: var(--burgundy); padding: .3rem .5rem 0 0; }
+:root[data-theme="dark"] .chapter .lead::first-letter { color: var(--accent); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chapter .lead::first-letter { color: var(--accent); } }
+.chapter ul { list-style: none; padding: 0; margin: 0 0 1.2rem; }
+.chapter li { position: relative; padding-left: 1.7rem; margin-bottom: .35rem; }
+.chapter li::before { content: "✢"; position: absolute; left: 0; color: var(--gold); font-size: .9rem; top: .15rem; }
+.chapter blockquote { margin: 1.2rem 0 1.4rem; padding: .2rem 0 .2rem 1.4rem; border-left: 3px solid var(--gold); font-style: italic; }
+.chapter blockquote span { display: block; }
+.chapter blockquote span + span { margin-top: .1rem; }
+.intro .subtitle { font: italic 500 1.5rem var(--font-display); color: var(--muted); margin: 0 auto 1.2rem; }
+.seal { text-align: center; font: italic 500 1.2rem var(--font-display); color: var(--accent); margin: 0 0 1rem; }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .toc { position: static; max-height: none; border-bottom: 1px solid var(--rule); padding-bottom: .8rem; }
+}
+
+.chapter ol.canons { list-style: none; padding: 0; margin: 0 0 1.2rem; counter-reset: c; }
+.chapter ol.canons li { counter-increment: c; padding-left: 2.2rem; }
+.chapter ol.canons li::before { content: counter(c) "."; font: italic 500 1rem var(--font-display); top: .1rem; }
+.chapter blockquote p { margin-bottom: .9rem; }
+.chapter blockquote p:last-child { margin-bottom: 0; }
+.toc ol ol { margin: 0 0 .4rem 2.4rem; }
+.toc .sub a { display: block; font-size: .86rem; color: var(--muted); padding-block: .2rem; }
+.toc .sub a[aria-current="true"] { color: var(--accent); }
+.toc .sub li { margin: 0; }
+.chapter p { text-wrap: pretty; }
+
+.prayer p { font-style: italic; }
+.prayer p.rubric { font-weight: 500; color: var(--accent); }
+.prayer ul { font-style: italic; }
+.byline { text-align: center; font: italic 500 1.2rem var(--font-display); color: var(--muted); margin: -.8rem 0 1.6rem; }
+.chapter:not(.prayer) p:not(.byline) { text-align: left; }
+.chapter ul { font-style: normal; }
+.chapter .chapter-number + h2 { margin-top: .2rem; }
+
+.doxology { text-align: center; font: italic 500 1.4rem/1.5 var(--font-display); color: var(--accent); margin: 2.5rem auto 0; max-width: 34rem; }
+.cta { text-align: center; margin: 0 0 4rem; }
+.reading { margin-top: 0; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <a class="wordmark" href="#top">The Nativity<span>God becomes human to show us the way</span></a>
+    <nav class="site-nav" aria-label="Primary"><a href="#love">Divine Love</a><a href="#wonder">Wonder</a><a href="#heart">Open Heart</a><a href="#christ">Christ</a></nav>
+    <p class="header-count" aria-hidden="true">Four reflections</p>
+  </header>
+  <main id="top">
+    <section class="intro" aria-labelledby="title">
+      <div class="ornament" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.5 2h3v7.5H22v3h-8.5V22h-3v-9.5H2v-3h8.5z"/></svg></div>
+      <h1 id="title">The Nativity</h1>
+      <p class="subtitle">God Becomes Human to Show us the Way</p>
+      <p>The simplicity of the story of Christ’s birth reveals the depth of God’s love and the mystery of His actions in our life. As we celebrate Christmas anew this year, once again Mary and Joseph, the shepherds and wise men, the angels and animals direct our attention to the Lord Jesus. He who is truly the “way, the truth and the life” (John 14:1) who reveals himself in the humble circumstances of a cave in Bethlehem. All of time is centered upon His coming. All of creation surrounds Him who fashioned the creation!</p>
+    </section>
+    <div class="layout" id="text">
+      <details class="toc" id="toc" open>
+        <summary>Contents</summary>
+        <nav aria-label="Reflections"><ol id="toc-list"><li><a href="#love"><span class="num">✢</span><span>Divine Love</span></a></li><li><a href="#wonder"><span class="num">✢</span><span>A Sense of Wonder</span></a></li><li><a href="#heart"><span class="num">✢</span><span>An Open Heart</span></a></li><li><a href="#christ"><span class="num">✢</span><span>Centering on Christ</span></a></li></ol></nav>
+      </details>
+      <article class="reading"><section class="chapter" id="love" aria-labelledby="love-title"><h2 id="love-title">The Expression of Divine Love</h2><p class=lead>The story of the birth of Christ is a vivid reminder of the depth of God’s love for us. He loves us so much that He has entered into life in this world in the person of Christ. The infinite God mysteriously accepted the limitations of our humanity. It was not enough for God to act through signs and wonders of the physical world. It was not enough for God to guide us through the prophets and teachers of old. No, this was not enough for our God. To express His boundless love for us, the Loving God appeared among us in the person of Christ Our Lord. By fully identifying himself with us, Christ has come to teach us, to heal us and to lead us back to the Father. He has come to remind us that we are the Father’s precious daughters and sons. As St. John the Evangelist says: “God so loved the world that He sent His Only begotten Son so that all who believe in Him will not be lost but will have eternal life” (John 3:16).</p><p>Many years before the Beatitudes were taught and many years before His glorious Resurrection, Christ revealed God’s love for us through the simple events of His birth. The Lord of Glory demonstrated His love for us simple by entering into our life and by sharing in all that is truly human. St. Basil the great reminds us of this, saying: “Every act and every word of our Savior is a guide for holiness and virtue. For this reason He became human, so that in images He may depict both holiness and virtue for us…For this reason He bears a body so that we may imitate his life” (Ascetical Principles, 1)</p><p>Through His birth in Bethlehem, Our Lord reveals to us the breadth and depth of God’s love for us. Whether we see Him as the child in Bethlehem, the teacher in Galilee, or the Risen Lord in Jerusalem; Christ is truly the greatest gift of the Father “for us and for our salvation.”</p></section><section class="chapter" id="wonder" aria-labelledby="wonder-title"><h2 id="wonder-title">A Sense of Wonder</h2><p class=lead>The story of Christ’s birth speaks to us about the mysterious ways of God. The Triune God acts in a way that we do not always expect! His ways are truly wonder-filled. For centuries, the Ancient Israelites had expected the Messiah. The prophets, especially Isaiah and Jeremiah, called the people to readiness and openness to God’s actions. Their message provided the people with indications about the coming Messiah.</p><p>Yet, when “the fullness of time had come” (Gal.4:4), the Messiah did not arrive as a conquering hero in a golden chariot with pomp and splendor. He was not robed in expensive clothing. He did not appear in the capital city. Throngs of adoring followers did not accompany him.</p><p>When the Messiah finally arrived, He came first as a baby. He was born to a young girl who was not formally married. The event occurred in the simple village of Bethlehem. He was sheltered in a place reserved for animals because the inn was full. There, in such simple circumstances “the Word became flesh and dwelt among us, full of grace and truth…” (John 1:14). This is the mysterious way of God!</p><p>Through the Christmas story, Our Lord reveals that God acts in ways that we do not always expect. We cannot shape the mighty acts of God to our limited understanding. The Triune God is greater than our limited perceptions of Him. He acts in mysterious and wondrous ways to draw us to Him and to one another in love.</p></section><section class="chapter" id="heart" aria-labelledby="heart-title"><h2 id="heart-title">An Open Heart</h2><p class=lead>The persons who are involved in the story of Christ’s birth were all quite different. Mary and Joseph were humble travelers seeking a place of shelter. The Shepherds were simple men of the land tending their flocks. The wise men were wealthy and aristocratic foreigners wandering in a strange land.</p><p>Yet, each of them shared a common characteristic. They opened their hearts to the actions of the Lord who mysteriously led them to the village of Bethlehem. Each of them permitted God to act in their lives.</p><p>Mary &amp; Joseph were willing to change their whole life to nurture and protect the child and our Lord Jesus. The shepherds were willing to hear the words of the angels. The wise men were willing to follow the star. We remember them to this day because they opened their hearts and trusted the Lord.</p><p>Through his birth in Bethlehem, Jesus reveals that we too must open our hearts to His presence and actions. God wants us to share in his work of reconciliation. Like the participants in the first Christmas, we too are called to be persons whose hearts are open to the divine presence and actions.</p></section><section class="chapter" id="christ" aria-labelledby="christ-title"><h2 id="christ-title">Centering the Season on Christ</h2><p class=lead>The story of the birth of Christ and its true significance is often clouded by the commercialism of the season. There is a very frenzied pace to these days which can so easily depersonalize us and dampen the true joy of the season. The stores tempt us for weeks on end to buy this thing or that thing. Some of us prefer to speak of the “holiday season” rather than of Christmas. Many schools have forbidden the remembrance of Christ’s birth in the classroom. Yes, throughout our society, many fail to remember that the coming of Christ is truly at the heart of the Christmas celebrations.</p><p>What can we do? Let us remember that the season celebrates the love of God revealed in the coming of Christ. For those with faith, the colored lights, the green trees, the wreaths and the flowers are the symbols of the joy of Christmas. Let us celebrate the joy of Christ’s coming!</p><p>Let us share the love of God with others. Christ has come to bear witness to the Father’s love for us. We too can share this love with others, especially with the poor and less fortunate among us. We can be sensitive to those who cannot easily celebrate because of a loss in their lives. Let us be the ambassadors of God who share His care and philanthropy.</p><p>Let us seek the Lord with an open heart as the shepherds and wise men did. This means that we find opportunities for prayer and meditation, for reading the Scriptures related to Christ’s coming. This means that we can make Christmas a special day by participating in the Divine Liturgy and by receiving Holy Communion with reverence for God, with faith and with love.</p></section><p class="doxology">To Christ Our Lord be glory, now and forever and unto the ages of ages. Amen.</p></article>
+    </div>
+    <p class="cta"><a class="button" href="#" target="_blank" rel="noopener">Visit Holy Trinity</a></p>
+  </main>
+  <footer class="site-footer" id="colophon">
+    <div class="ornament" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.5 2h3v7.5H22v3h-8.5V22h-3v-9.5H2v-3h8.5z"/></svg></div>
+    <p>The Nativity</p>
+  </footer>
+</div>
+<script>
+if (window.matchMedia("(max-width: 860px)").matches) document.getElementById("toc").open = false;
+const links = [...document.querySelectorAll("#toc a")];
+const targets = links.map((a) => document.getElementById(a.getAttribute("href").slice(1)));
+let ticking = false;
+function spy() {
+  const line = window.innerHeight * 0.3;
+  let active = 0;
+  targets.forEach((el, i) => { if (el.getBoundingClientRect().top < line) active = i; });
+  links.forEach((a, i) => a.setAttribute("aria-current", String(i === active)));
+  ticking = false;
+}
+window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+spy();
+</script>
+</body>
+</html>
